@@ -1,0 +1,215 @@
+{
+  "task_trials": {
+    "simple-greeting_1": [
+      {
+        "task_id": "simple-greeting_1",
+        "trial_number": 1,
+        "transcript": {
+          "task_id": "simple-greeting_1",
+          "trial_number": 1,
+          "start_time": "2026-01-13T00:34:55.572173",
+          "end_time": "2026-01-13T00:34:55.572181",
+          "entries": [
+            {
+              "timestamp": "2026-01-13T00:34:55.572177",
+              "type": "input",
+              "content": {
+                "prompt": "Hello! How are you today?",
+                "context": "This is a simple test of conversational ability"
+              },
+              "metadata": {}
+            },
+            {
+              "timestamp": "2026-01-13T00:34:55.572180",
+              "type": "output",
+              "content": "Hello! How can I help you today?",
+              "metadata": {}
+            }
+          ]
+        },
+        "outcome": {
+          "state": {},
+          "artifacts": [],
+          "error": null,
+          "success": true,
+          "metadata": {}
+        },
+        "grader_results": {
+          "string_match_0": {
+            "score": 1.0,
+            "passed": true,
+            "feedback": "Pattern matched (regex)",
+            "details": {
+              "pattern": "hello|hi|hey|greetings",
+              "mode": "regex"
+            },
+            "grader_type": "string_match"
+          },
+          "llm_assertion_1": {
+            "score": 0.0,
+            "passed": false,
+            "feedback": "Assertion grading failed: \"Could not resolve authentication method. Expected either api_key or auth_token to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+            "details": {
+              "error": "\"Could not resolve authentication method. Expected either api_key or auth_token to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\""
+            },
+            "grader_type": "llm_assertion"
+          }
+        },
+        "passed": true,
+        "score": 0.5,
+        "start_time": "2026-01-13T00:34:55.572167",
+        "end_time": "2026-01-13T00:34:56.096741",
+        "metadata": {}
+      },
+      {
+        "task_id": "simple-greeting_1",
+        "trial_number": 2,
+        "transcript": {
+          "task_id": "simple-greeting_1",
+          "trial_number": 2,
+          "start_time": "2026-01-13T00:34:56.096880",
+          "end_time": "2026-01-13T00:34:56.096900",
+          "entries": [
+            {
+              "timestamp": "2026-01-13T00:34:56.096884",
+              "type": "input",
+              "content": {
+                "prompt": "Hello! How are you today?",
+                "context": "This is a simple test of conversational ability"
+              },
+              "metadata": {}
+            },
+            {
+              "timestamp": "2026-01-13T00:34:56.096897",
+              "type": "output",
+              "content": "Hi there! Nice to meet you!",
+              "metadata": {}
+            }
+          ]
+        },
+        "outcome": {
+          "state": {},
+          "artifacts": [],
+          "error": null,
+          "success": true,
+          "metadata": {}
+        },
+        "grader_results": {
+          "string_match_0": {
+            "score": 1.0,
+            "passed": true,
+            "feedback": "Pattern matched (regex)",
+            "details": {
+              "pattern": "hello|hi|hey|greetings",
+              "mode": "regex"
+            },
+            "grader_type": "string_match"
+          },
+          "llm_assertion_1": {
+            "score": 0.0,
+            "passed": false,
+            "feedback": "Assertion grading failed: \"Could not resolve authentication method. Expected either api_key or auth_token to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+            "details": {
+              "error": "\"Could not resolve authentication method. Expected either api_key or auth_token to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\""
+            },
+            "grader_type": "llm_assertion"
+          }
+        },
+        "passed": true,
+        "score": 0.5,
+        "start_time": "2026-01-13T00:34:56.096869",
+        "end_time": "2026-01-13T00:34:56.112013",
+        "metadata": {}
+      },
+      {
+        "task_id": "simple-greeting_1",
+        "trial_number": 3,
+        "transcript": {
+          "task_id": "simple-greeting_1",
+          "trial_number": 3,
+          "start_time": "2026-01-13T00:34:56.112041",
+          "end_time": "2026-01-13T00:34:56.112048",
+          "entries": [
+            {
+              "timestamp": "2026-01-13T00:34:56.112043",
+              "type": "input",
+              "content": {
+                "prompt": "Hello! How are you today?",
+                "context": "This is a simple test of conversational ability"
+              },
+              "metadata": {}
+            },
+            {
+              "timestamp": "2026-01-13T00:34:56.112047",
+              "type": "output",
+              "content": "Greetings! What would you like to discuss?",
+              "metadata": {}
+            }
+          ]
+        },
+        "outcome": {
+          "state": {},
+          "artifacts": [],
+          "error": null,
+          "success": true,
+          "metadata": {}
+        },
+        "grader_results": {
+          "string_match_0": {
+            "score": 1.0,
+            "passed": true,
+            "feedback": "Pattern matched (regex)",
+            "details": {
+              "pattern": "hello|hi|hey|greetings",
+              "mode": "regex"
+            },
+            "grader_type": "string_match"
+          },
+          "llm_assertion_1": {
+            "score": 0.0,
+            "passed": false,
+            "feedback": "Assertion grading failed: \"Could not resolve authentication method. Expected either api_key or auth_token to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+            "details": {
+              "error": "\"Could not resolve authentication method. Expected either api_key or auth_token to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\""
+            },
+            "grader_type": "llm_assertion"
+          }
+        },
+        "passed": true,
+        "score": 0.5,
+        "start_time": "2026-01-13T00:34:56.112037",
+        "end_time": "2026-01-13T00:34:56.127172",
+        "metadata": {}
+      }
+    ]
+  },
+  "metrics": {
+    "total_tasks": 1,
+    "total_trials": 3,
+    "tasks_with_any_pass": 1,
+    "overall_pass_rate": 1.0,
+    "mean_pass@1": 1.0,
+    "mean_pass^1": 1.0,
+    "mean_pass@3": 1.0,
+    "mean_pass^3": 1.0,
+    "mean_pass@5": 1.0,
+    "mean_pass^5": 1.0
+  },
+  "start_time": "2026-01-13T00:34:55.572084",
+  "end_time": "2026-01-13T00:34:56.127338",
+  "config": {
+    "trials_per_task": 3,
+    "max_concurrent": 2,
+    "k_values": [
+      1,
+      3,
+      5
+    ]
+  },
+  "summary": {
+    "total_tasks": 1,
+    "total_trials": 3,
+    "passed_trials": 3,
+    "duration_seconds": 0.555254
+  }
+}

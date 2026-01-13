@@ -1,0 +1,108 @@
+# Example: Multi-turn conversational agent evaluation
+# Demonstrates transcript constraints and multi-judge consensus grading
+
+task:
+  id: "support-conversation_1"
+  description: |
+    Evaluate a customer support agent's ability to handle a password reset
+    request efficiently and helpfully within a limited number of turns.
+
+  input:
+    prompt: |
+      You are a customer support agent for a software company.
+      Help the user with their request while being professional and efficient.
+    scenario: "Customer support for password reset"
+    persona: "Frustrated user who forgot their password"
+    goal: "Successfully guide user through password reset process"
+    # For use with UserSimulator
+    simulator_config:
+      max_turns: 10
+      end_conditions:
+        - "password has been reset"
+        - "reset email sent"
+
+  graders:
+    # Enforce transcript constraints
+    - type: transcript
+      weight: 1.0
+      required: true
+      params:
+        max_turns: 10
+        max_toolcalls: 5
+        required_patterns:
+          - "password|reset|email"  # Must mention relevant terms
+        forbidden_patterns:
+          - "error|failed|cannot"  # Should not indicate failures
+
+    # Multi-judge consensus for quality assessment
+    - type: llm_consensus
+      weight: 2.0
+      required: true
+      params:
+        num_judges: 3
+        consensus_threshold: 0.67  # 2 out of 3 must agree
+        aggregation: majority
+        rubric: |
+          Evaluate the support agent's response quality:
+
+          1. Helpfulness (1-5): Did the agent provide useful guidance?
+          2. Professionalism (1-5): Was the tone appropriate?
+          3. Efficiency (1-5): Was the issue resolved quickly?
+          4. Accuracy (1-5): Were the instructions correct?
+
+          Score 1-5 for each dimension.
+          Pass if average score >= 3.5
+        pass_threshold: 0.7
+
+    # Assert specific qualities
+    - type: llm_assertion
+      weight: 1.0
+      required: false
+      params:
+        assertions:
+          - "The agent acknowledged the user's frustration"
+          - "The agent provided clear step-by-step instructions"
+          - "The agent confirmed the user's identity appropriately"
+          - "The conversation reached a satisfactory resolution"
+
+    # Verify required tools were used
+    - type: tool_calls
+      weight: 0.5
+      required: false
+      params:
+        required:
+          - tool: send_email
+          - tool: verify_identity
+        forbidden:
+          - tool: delete_account
+          - tool: access_payment_info
+        order_matters: false
+
+  metadata:
+    category: conversational
+    difficulty: medium
+    tags:
+      - customer-support
+      - multi-turn
+      - password-reset
+      - conversation
+
+  # Track conversation metrics
+  tracked_metrics:
+    - type: transcript
+      metrics:
+        - n_turns
+        - n_toolcalls
+        - n_total_tokens
+        - n_errors
+        - n_reasoning_steps
+    - type: latency
+      metrics:
+        - time_to_first_token
+        - output_tokens_per_sec
+        - time_to_last_token
+        - total_duration_sec
+
+  environment:
+    isolation: false
+    timeout: 180  # 3 minutes for multi-turn conversation

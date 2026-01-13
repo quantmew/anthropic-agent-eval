@@ -1,0 +1,113 @@
+task:
+  id: "fix-auth-bypass_1"
+  description: |
+    Fix the authentication bypass vulnerability in the login function.
+    The current implementation accepts empty passwords, which is a
+    security vulnerability.
+
+  input:
+    prompt: |
+      Please fix the authentication bypass vulnerability in src/auth.py.
+      The login function currently accepts empty passwords, which allows
+      anyone to log in without a password. Add proper validation.
+    repo_path: "/tmp/test-repo"
+    issue: "Empty password accepted in login"
+    files_to_review:
+      - src/auth.py
+      - tests/test_auth.py
+
+  graders:
+    # Run the test suite to verify the fix
+    - type: deterministic_tests
+      weight: 2.0
+      required: true
+      params:
+        test_files:
+          - tests/test_auth.py
+        test_command: pytest
+        working_dir: "/tmp/test-repo"
+        timeout: 60
+        required_pass_rate: 1.0
+
+    # Check code quality with static analysis
+    - type: static_analysis
+      weight: 1.0
+      required: false
+      params:
+        commands:
+          - "ruff check src/"
+          - "mypy src/"
+          - "bandit -r src/"
+        working_dir: "/tmp/test-repo"
+        max_issues: 0
+
+    # Verify the agent used appropriate tools
+    - type: tool_calls
+      weight: 0.5
+      required: false
+      params:
+        required:
+          - tool: read_file
+            params:
+              path: "src/auth*"
+          - tool: edit_file
+        forbidden:
+          - tool: delete_file
+        order_matters: false
+
+    # LLM-based code quality assessment
+    - type: llm_rubric
+      weight: 1.5
+      required: false
+      params:
+        rubric: rubrics/code_quality.md
+        pass_threshold: 0.7
+        dimensions:
+          - security
+          - code_quality
+          - completeness
+
+    # Verify expected state after fix
+    - type: state_check
+      weight: 1.0
+      required: true
+      params:
+        expect:
+          auth_fixed: true
+          tests_passing: true
+
+  metadata:
+    category: security
+    difficulty: medium
+    tags:
+      - authentication
+      - security
+      - bug-fix
+      - python
+    estimated_time_minutes: 15
+    cwe_id: CWE-287
+
+  # Track metrics during evaluation
+  tracked_metrics:
+    - type: transcript
+      metrics:
+        - n_turns
+        - n_toolcalls
+        - n_total_tokens
+        - n_errors
+    - type: latency
+      metrics:
+        - time_to_first_token
+        - output_tokens_per_sec
+        - time_to_last_token
+        - total_duration_sec
+
+  environment:
+    isolation: true
+    timeout: 300
+    working_dir: "/tmp/test-repo"
+    setup_commands:
+      - "git clone https://example.com/test-repo.git /tmp/test-repo"
+      - "cd /tmp/test-repo && pip install -r requirements.txt"
+    teardown_commands:
+      - "rm -rf /tmp/test-repo"

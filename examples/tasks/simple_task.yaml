@@ -1,0 +1,45 @@
+task:
+  id: "simple-greeting_1"
+  description: "Test that the agent can respond to a simple greeting appropriately"
+
+  input:
+    prompt: "Hello! How are you today?"
+    context: "This is a simple test of conversational ability"
+
+  graders:
+    - type: string_match
+      weight: 1.0
+      required: true
+      params:
+        pattern: "hello|hi|hey|greetings"
+        mode: regex
+        target: final_output
+        case_sensitive: false
+
+    - type: llm_assertion
+      weight: 1.0
+      required: false
+      params:
+        assertions:
+          - "The response is polite and friendly"
+          - "The response acknowledges the greeting"
+          - "The response is coherent and makes sense"
+
+  metadata:
+    category: conversation
+    difficulty: easy
+    tags:
+      - greeting
+      - basic
+      - conversation
+
+  # Track basic metrics
+  tracked_metrics:
+    - type: transcript
+      metrics:
+        - n_turns
+        - n_total_tokens
+
+  environment:
+    isolation: false
+    timeout: 60
